@@ -14,13 +14,12 @@ A lightweight, AI-powered copy tool that proofreads and rewrites text with chann
 | **Email** | Professional emails with proper structure and sign-off |
 | **Formal Proofread** | Reports, slides, and documents — fixes errors without rewriting |
 | **De-AI** | Strips common AI phrasing & punctuation tells while preserving exact structure |
-| **Long-Form De-AI** | Full documents & articles — drop `.docx` / `.txt` / `.md` files or import a Google Doc link for automatic section-by-section De-AI |
 
 ---
 
 ## Features
 
-- **Long-Form Document & Google Doc Import** — drag-and-drop `.docx` (Word / Google Docs export), `.txt`, `.md`, or `.html` files directly into the editor, or import shared Google Docs links; large documents automatically process section-by-section with a live progress bar while preserving structure
+- **Long-Form Document Mode (Toggle)** — flip the toggle right below *"Include 'Keep My Voice' version"* to transform the Input workspace into **Paste Text**, **Upload File** (`.docx` Word / Google Docs export, `.txt`, `.md`, `.html`), or **Google Doc** URL import, with automatic section-by-section De-AI processing and a live progress bar
 - **Pronounced Copy & Export Controls** — prominent **Copy Output** header button plus a dedicated bottom action bar with **Copy Rewrite**, **Copy "Keep My Voice"**, **↓ .txt** download, and **→ Input** chaining
 - **Inline Diff View (`Clean` | `Diff`)** — highlights exact word-level additions and removals
 - **Groq Model Selector** — switch between `GPT-OSS 120B`, `Llama 3.3 70B`, and `Llama 3.1 8B Fast`

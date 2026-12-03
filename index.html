@@ -39,7 +39,9 @@
   --red: #bf3030;
   --red-soft: rgba(191,48,48,0.13);
   --purple: #6b3fa0;
-  --purple-soft: rgba(107,63,160,0.12);
+  --purple-hover: #583286;
+  --purple-soft: rgba(107,63,160,0.11);
+  --purple-border: rgba(107,63,160,0.28);
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.05);
   --shadow: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
   --r: 8px;
@@ -68,7 +70,9 @@ html[data-theme="dark"] {
   --red: #e05c5c;
   --red-soft: rgba(224,92,92,0.18);
   --purple: #a77be0;
+  --purple-hover: #9465d4;
   --purple-soft: rgba(167,123,224,0.16);
+  --purple-border: rgba(167,123,224,0.32);
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
   --shadow: 0 6px 24px rgba(0,0,0,0.38), 0 2px 6px rgba(0,0,0,0.25);
 }
@@ -101,11 +105,7 @@ header {
   backdrop-filter: blur(8px);
 }
 
-.logo {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
+.logo { display: flex; align-items: baseline; gap: 10px; }
 
 .logo-name {
   font-family: 'Instrument Serif', Georgia, serif;
@@ -123,12 +123,7 @@ header {
   text-transform: uppercase;
 }
 
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
+.header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 .model-badge {
   font-family: 'Geist Mono', ui-monospace, monospace;
@@ -159,23 +154,11 @@ header {
   padding-right: 4px;
 }
 
-.model-select option {
-  background: var(--card);
-  color: var(--ink);
-  text-transform: none;
-}
+.model-select option { background: var(--card); color: var(--ink); text-transform: none; }
 
-.status-dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--hint);
-  transition: background 0.3s;
-  flex-shrink: 0;
-}
-
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--hint); transition: background 0.3s; flex-shrink: 0; }
 .status-dot.ready { background: var(--green); }
 .status-dot.busy { background: var(--amber); animation: pulse 1s ease-in-out infinite; }
-
 @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
 
 .hdr-btn {
@@ -218,7 +201,6 @@ header {
   gap: 12px;
   flex-wrap: wrap;
 }
-
 .config-banner.collapsed { display: none; }
 
 .config-banner label {
@@ -245,10 +227,7 @@ header {
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-.config-banner input:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px var(--blue-soft);
-}
+.config-banner input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
 
 .btn-save-key {
   background: var(--ink);
@@ -263,20 +242,10 @@ header {
   transition: opacity 0.15s;
   white-space: nowrap;
 }
-
 .btn-save-key:hover { opacity: 0.78; }
 
-.config-hint {
-  font-size: 12px;
-  color: var(--hint);
-  white-space: nowrap;
-}
-
-.config-hint a {
-  color: var(--blue);
-  text-decoration: none;
-}
-
+.config-hint { font-size: 12px; color: var(--hint); white-space: nowrap; }
+.config-hint a { color: var(--blue); text-decoration: none; }
 .config-hint a:hover { text-decoration: underline; }
 
 /* ── MAIN ───────────────────────────────────────── */
@@ -292,12 +261,7 @@ main {
 }
 
 /* ── CHANNEL BAR ────────────────────────────────── */
-.channel-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
+.channel-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 .ch-label {
   font-family: 'Geist Mono', ui-monospace, monospace;
@@ -322,63 +286,15 @@ main {
   align-items: center;
   gap: 6px;
 }
-
 .ch-btn:hover { border-color: var(--ink); color: var(--ink); }
-
-.ch-btn.active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
-}
-
+.ch-btn.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .ch-btn.auto { border-style: dashed; }
 .ch-btn.auto.active { background: var(--blue); border-color: var(--blue); border-style: solid; color: #fff; }
-
 .ch-divider { width: 1px; height: 22px; background: var(--border2); margin: 0 4px; }
-
 .ch-btn.proof-btn { border-color: var(--green); color: var(--green); font-weight: 500; }
 .ch-btn.proof-btn:hover, .ch-btn.proof-btn.active { background: var(--green); border-color: var(--green); color: #fff; }
-
 .ch-btn.deai-btn { border-color: var(--blue); color: var(--blue); font-weight: 500; }
 .ch-btn.deai-btn:hover, .ch-btn.deai-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
-
-.ch-btn.longform-btn { border-color: var(--purple); color: var(--purple); font-weight: 500; }
-.ch-btn.longform-btn:hover, .ch-btn.longform-btn.active { background: var(--purple); border-color: var(--purple); color: #fff; }
-
-/* ── LONG-FORM DOC INFO BANNER ──────────────────── */
-.doc-banner {
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  background: var(--purple-soft);
-  border: 1px solid rgba(107,63,160,0.28);
-  border-radius: var(--r);
-  padding: 10px 16px;
-  font-size: 12.5px;
-  color: var(--ink);
-}
-
-.doc-banner.visible { display: flex; }
-
-.doc-banner-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.doc-pill {
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 10px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  background: var(--purple);
-  color: #fff;
-  padding: 3px 8px;
-  border-radius: 4px;
-}
 
 /* ── EDITOR GRID ────────────────────────────────── */
 .editor {
@@ -390,16 +306,21 @@ main {
   box-shadow: var(--shadow);
   background: var(--card);
   min-height: 380px;
+  transition: border-color 0.2s ease;
+}
+
+.editor.longform-active {
+  border-color: var(--purple-border);
 }
 
 .pane { display: flex; flex-direction: column; min-width: 0; position: relative; }
 .pane-left { border-right: 1px solid var(--border); }
 
 .pane-left.drag-over::after {
-  content: 'Drop .docx, .txt, .md, or .html file here to load for De-AI';
+  content: 'Drop .docx, .txt, .md, or .html file here';
   position: absolute;
   inset: 10px;
-  background: rgba(26,95,138,0.92);
+  background: rgba(107,63,160,0.92);
   color: #fff;
   border: 2px dashed rgba(255,255,255,0.75);
   border-radius: var(--r);
@@ -426,18 +347,8 @@ main {
   min-height: 44px;
 }
 
-.pane-head-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.pane-head-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
+.pane-head-left { display: flex; align-items: center; gap: 10px; }
+.pane-head-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
 .pane-title {
   font-family: 'Geist Mono', ui-monospace, monospace;
@@ -465,7 +376,6 @@ main {
   border-radius: 10px;
   display: none;
 }
-
 .chunk-badge.visible { display: inline-block; }
 
 .pane-btn {
@@ -485,17 +395,190 @@ main {
   align-items: center;
   gap: 5px;
 }
-
 .pane-btn:hover { border-color: var(--ink); color: var(--ink); }
 .pane-btn.copied { color: var(--green); border-color: var(--green); }
 .pane-btn:disabled { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
 
-.pane-btn.import-btn {
-  border-color: var(--purple);
-  color: var(--purple);
-  font-weight: 500;
+/* ── LONG-FORM INLINE SOURCE SWITCHER ───────────── */
+.lf-source-bar {
+  display: none;
+  padding: 10px 16px;
+  background: var(--purple-soft);
+  border-bottom: 1px solid var(--border);
+  flex-direction: column;
+  gap: 10px;
 }
-.pane-btn.import-btn:hover { background: var(--purple); color: #fff; }
+
+.lf-source-bar.visible { display: flex; }
+
+.lf-source-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lf-source-tabs {
+  display: inline-flex;
+  background: var(--card);
+  border: 1px solid var(--purple-border);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.lf-tab {
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lf-tab:hover { color: var(--ink); }
+.lf-tab.active {
+  background: var(--purple);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.lf-badge {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+
+.lf-panel {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 18px;
+  flex: 1;
+  justify-content: center;
+}
+
+.lf-panel.active { display: flex; }
+
+.drop-zone {
+  border: 2px dashed var(--purple-border);
+  border-radius: var(--r-lg);
+  padding: 36px 20px;
+  text-align: center;
+  background: var(--paper);
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.drop-zone:hover, .drop-zone.drag-over {
+  border-color: var(--purple);
+  background: var(--purple-soft);
+}
+
+.drop-zone-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--purple-soft);
+  color: var(--purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drop-zone-title { font-size: 14px; font-weight: 500; color: var(--ink); }
+.drop-zone-sub { font-size: 12px; color: var(--muted); max-width: 320px; line-height: 1.5; }
+
+.gdoc-box {
+  background: var(--paper);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-lg);
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gdoc-box-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.gdoc-row { display: flex; gap: 8px; }
+
+.gdoc-row input {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  padding: 10px 12px;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--ink);
+  outline: none;
+}
+
+.gdoc-row input:focus { border-color: var(--purple); }
+
+.btn-purple {
+  background: var(--purple);
+  color: #fff;
+  border: none;
+  border-radius: var(--r);
+  padding: 10px 18px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.btn-purple:hover { background: var(--purple-hover); }
+.btn-purple:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.gdoc-note {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.lf-status {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--red);
+  display: none;
+}
+.lf-status.visible { display: block; }
+.lf-status.ok { color: var(--green); }
+
+.loaded-file-strip {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--green-soft);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--green);
+}
+.loaded-file-strip.visible { display: flex; }
 
 /* ── PRONOUNCED COPY BUTTON & ACTION BAR ────────── */
 .btn-copy-primary {
@@ -515,7 +598,6 @@ main {
   box-shadow: var(--shadow-sm);
   white-space: nowrap;
 }
-
 .btn-copy-primary:hover { background: var(--green-hover); transform: translateY(-1px); }
 .btn-copy-primary:active { transform: translateY(0); }
 .btn-copy-primary.copied { background: var(--ink); color: var(--paper); }
@@ -531,15 +613,8 @@ main {
   background: var(--warm);
   border-top: 1px solid var(--border);
 }
-
 .out-action-bar.visible { display: flex; }
-
-.out-action-group {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
+.out-action-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 .btn-copy-lg {
   background: var(--green);
@@ -557,7 +632,6 @@ main {
   transition: all 0.15s;
   box-shadow: var(--shadow-sm);
 }
-
 .btn-copy-lg:hover { background: var(--green-hover); transform: translateY(-1px); box-shadow: var(--shadow); }
 .btn-copy-lg.copied { background: var(--ink); color: var(--paper); }
 
@@ -576,7 +650,6 @@ main {
   gap: 6px;
   transition: all 0.15s;
 }
-
 .btn-copy-v2-lg.visible { display: inline-flex; }
 .btn-copy-v2-lg:hover { background: var(--blue); color: #fff; }
 .btn-copy-v2-lg.copied { background: var(--green); border-color: var(--green); color: #fff; }
@@ -601,12 +674,7 @@ main {
   cursor: pointer;
   transition: all 0.15s;
 }
-
-.view-tab.active {
-  background: var(--ink);
-  color: var(--paper);
-}
-
+.view-tab.active { background: var(--ink); color: var(--paper); }
 .view-tab:disabled { opacity: 0.35; cursor: not-allowed; }
 
 textarea {
@@ -623,7 +691,7 @@ textarea {
   color: var(--ink);
   min-height: 310px;
 }
-
+textarea.hidden { display: none; }
 textarea::placeholder { color: var(--hint); }
 
 /* ── PROGRESS BAR (LONG-FORM) ───────────────────── */
@@ -635,9 +703,7 @@ textarea::placeholder { color: var(--hint); }
   flex-direction: column;
   gap: 6px;
 }
-
 .progress-wrap.visible { display: flex; }
-
 .progress-meta {
   display: flex;
   align-items: center;
@@ -648,21 +714,8 @@ textarea::placeholder { color: var(--hint); }
   letter-spacing: 1px;
   color: var(--purple);
 }
-
-.progress-track {
-  width: 100%;
-  height: 5px;
-  background: var(--border2);
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  background: var(--purple);
-  transition: width 0.25s ease;
-}
+.progress-track { width: 100%; height: 5px; background: var(--border2); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: var(--purple); transition: width 0.25s ease; }
 
 /* ── OUTPUT PANE ────────────────────────────────── */
 .out-pane { position: relative; }
@@ -680,93 +733,27 @@ textarea::placeholder { color: var(--hint); }
   max-height: 620px;
   overflow: auto;
 }
+.out-body.empty::before { content: 'Rewritten copy appears here...'; color: var(--hint); font-style: italic; }
 
-.out-body.empty::before {
-  content: 'Rewritten copy appears here...';
-  color: var(--hint);
-  font-style: italic;
-}
+.diff-ins { background: var(--green-soft); color: var(--green); text-decoration: none; border-radius: 3px; padding: 0 2px; }
+.diff-del { background: var(--red-soft); color: var(--red); text-decoration: line-through; border-radius: 3px; padding: 0 2px; }
 
-/* ── DIFF STYLES ────────────────────────────────── */
-.diff-ins {
-  background: var(--green-soft);
-  color: var(--green);
-  text-decoration: none;
-  border-radius: 3px;
-  padding: 0 2px;
-}
-
-.diff-del {
-  background: var(--red-soft);
-  color: var(--red);
-  text-decoration: line-through;
-  border-radius: 3px;
-  padding: 0 2px;
-}
-
-/* ── DETECTED BADGE ─────────────────────────────── */
 .det-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: var(--blue-soft);
-  color: var(--blue);
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 10px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  padding: 3px 9px;
-  border-radius: 4px;
-  margin-bottom: 12px;
-  border: 1px solid var(--blue-border);
+  display: inline-flex; align-items: center; gap: 5px; background: var(--blue-soft); color: var(--blue);
+  font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 4px; margin-bottom: 12px; border: 1px solid var(--blue-border);
 }
 
-/* ── V2 DIVIDER ─────────────────────────────────── */
 .v2-hr { border: none; border-top: 1px dashed var(--border2); margin: 16px 0 12px; }
-.v2-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-.v2-lbl {
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: var(--blue);
-}
+.v2-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.v2-lbl { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--blue); }
 
 /* ── QA BLOCK ───────────────────────────────────── */
 .qa-wrap { padding: 0 18px 16px; }
-
-.qa-card {
-  border: 1px solid var(--border2);
-  border-radius: var(--r);
-  overflow: hidden;
-  font-family: 'Geist Mono', ui-monospace, monospace;
-}
-
-.qa-head {
-  background: var(--warm);
-  padding: 7px 14px;
-  font-size: 9px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: var(--muted);
-  border-bottom: 1px solid var(--border);
-}
-
+.qa-card { border: 1px solid var(--border2); border-radius: var(--r); overflow: hidden; font-family: 'Geist Mono', ui-monospace, monospace; }
+.qa-head { background: var(--warm); padding: 7px 14px; font-size: 9px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); border-bottom: 1px solid var(--border); }
 .qa-rows { padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; }
-
-.qa-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-}
-
+.qa-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
 .qa-k { font-size: 11px; color: var(--muted); flex-shrink: 0; }
 .qa-v { font-size: 11px; font-weight: 500; text-align: right; color: var(--ink); }
 .qa-v.low { color: var(--green); }
@@ -774,64 +761,48 @@ textarea::placeholder { color: var(--hint); }
 .qa-v.hi { color: var(--red); }
 
 /* ── REFINEMENT BAR ─────────────────────────────── */
-.refine-bar {
-  display: none;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
+.refine-bar { display: none; align-items: center; gap: 8px; flex-wrap: wrap; }
 .refine-bar.visible { display: flex; }
-
 .refine-chip {
-  background: var(--card);
-  border: 1px solid var(--border2);
-  border-radius: 16px;
-  padding: 5px 12px;
-  font-family: inherit;
-  font-size: 12px;
-  color: var(--muted);
-  cursor: pointer;
-  transition: all 0.15s;
+  background: var(--card); border: 1px solid var(--border2); border-radius: 16px;
+  padding: 5px 12px; font-family: inherit; font-size: 12px; color: var(--muted); cursor: pointer; transition: all 0.15s;
 }
-
 .refine-chip:hover { border-color: var(--blue); color: var(--blue); }
-.refine-chip:disabled { opacity: 0.4; cursor: not-allowed; }
 
-/* ── TOOLBAR ────────────────────────────────────── */
+/* ── TOOLBAR (STACKED TOGGLES) ──────────────────── */
 .toolbar {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
-.toolbar-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-
-.shortcut-hint {
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 10px;
-  color: var(--hint);
-  letter-spacing: 0.4px;
+.toolbar-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .toggle-label {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   font-size: 13px;
   color: var(--muted);
   cursor: pointer;
   user-select: none;
 }
 
+.toggle-label.longform-toggle { color: var(--ink); font-weight: 500; }
+.toggle-sub { font-size: 11.5px; color: var(--hint); font-weight: 400; }
+
 .toggle-label input { display: none; }
 
 .toggle-track {
-  width: 32px; height: 18px;
+  width: 34px; height: 19px;
   background: var(--border2);
-  border-radius: 9px;
+  border-radius: 10px;
   position: relative;
   transition: background 0.2s;
   flex-shrink: 0;
@@ -841,7 +812,7 @@ textarea::placeholder { color: var(--hint); }
   content: '';
   position: absolute;
   top: 3px; left: 3px;
-  width: 12px; height: 12px;
+  width: 13px; height: 13px;
   border-radius: 50%;
   background: white;
   transition: transform 0.2s;
@@ -849,7 +820,22 @@ textarea::placeholder { color: var(--hint); }
 }
 
 input:checked + .toggle-track { background: var(--blue); }
-input:checked + .toggle-track::after { transform: translateX(14px); }
+input:checked + .toggle-track.purple-track { background: var(--purple); }
+input:checked + .toggle-track::after { transform: translateX(15px); }
+
+.toolbar-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.shortcut-hint {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 10px;
+  color: var(--hint);
+  letter-spacing: 0.4px;
+}
 
 .btn-run {
   background: var(--blue);
@@ -871,293 +857,38 @@ input:checked + .toggle-track::after { transform: translateX(14px); }
 
 .btn-run:hover { background: var(--blue-hover); transform: translateY(-1px); box-shadow: var(--shadow); }
 .btn-run:active { transform: translateY(0); }
+.btn-run.longform-run { background: var(--purple); }
+.btn-run.longform-run:hover { background: var(--purple-hover); }
 .btn-run.stop-mode { background: var(--red); }
 .btn-run.stop-mode:hover { background: #a32626; }
 .btn-run:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
-
 .btn-run svg { flex-shrink: 0; }
 
-/* ── STREAMING CURSOR ───────────────────────────── */
-.cursor {
-  display: inline-block;
-  width: 2px; height: 1em;
-  background: var(--accent);
-  vertical-align: text-bottom;
-  animation: blink 0.75s step-end infinite;
-  margin-left: 1px;
-}
+.cursor { display: inline-block; width: 2px; height: 1em; background: var(--accent); vertical-align: text-bottom; animation: blink 0.75s step-end infinite; margin-left: 1px; }
 @keyframes blink { 50% { opacity: 0; } }
 
-/* ── ERROR ──────────────────────────────────────── */
-.err-msg {
-  color: var(--red);
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 12px;
-  line-height: 1.6;
-  padding: 4px 0;
-}
-
-/* ── IMPORT MODAL ───────────────────────────────── */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.45);
-  z-index: 110;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.modal-backdrop.open { display: flex; }
-
-.modal-card {
-  background: var(--paper);
-  border: 1px solid var(--border2);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow);
-  width: 520px;
-  max-width: 100%;
-  overflow: hidden;
-}
-
-.modal-head {
-  padding: 15px 20px;
-  background: var(--warm);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.modal-title {
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: var(--ink);
-}
-
-.modal-body {
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.drop-zone {
-  border: 2px dashed var(--border2);
-  border-radius: var(--r);
-  padding: 26px 18px;
-  text-align: center;
-  background: var(--card);
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.drop-zone:hover, .drop-zone.drag-over {
-  border-color: var(--purple);
-  background: var(--purple-soft);
-}
-
-.drop-zone-title {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink);
-  margin-bottom: 4px;
-}
-
-.drop-zone-sub {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.modal-divider {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--hint);
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-}
-
-.modal-divider::before, .modal-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
-
-.gdoc-row {
-  display: flex;
-  gap: 8px;
-}
-
-.gdoc-row input {
-  flex: 1;
-  background: var(--card);
-  border: 1px solid var(--border2);
-  border-radius: var(--r);
-  padding: 9px 12px;
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 12px;
-  color: var(--ink);
-  outline: none;
-}
-
-.gdoc-row input:focus { border-color: var(--purple); }
-
-.btn-purple {
-  background: var(--purple);
-  color: #fff;
-  border: none;
-  border-radius: var(--r);
-  padding: 9px 16px;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.btn-purple:hover { opacity: 0.88; }
-.btn-purple:disabled { opacity: 0.45; cursor: not-allowed; }
-
-.modal-note {
-  font-size: 12px;
-  line-height: 1.55;
-  color: var(--muted);
-}
-
-.modal-status {
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 11.5px;
-  line-height: 1.5;
-  color: var(--red);
-  display: none;
-}
-
-.modal-status.visible { display: block; }
-.modal-status.ok { color: var(--green); }
+.err-msg { color: var(--red); font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; line-height: 1.6; padding: 4px 0; }
 
 /* ── HISTORY DRAWER ─────────────────────────────── */
-.drawer-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.38);
-  z-index: 90;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s;
-}
-
+.drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.38); z-index: 90; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
 .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
 
 .history-drawer {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 380px;
-  max-width: 92vw;
-  background: var(--paper);
-  border-left: 1px solid var(--border2);
-  box-shadow: -8px 0 28px rgba(0,0,0,0.16);
-  z-index: 100;
-  transform: translateX(100%);
-  transition: transform 0.22s ease;
-  display: flex;
-  flex-direction: column;
+  position: fixed; top: 0; right: 0; bottom: 0; width: 380px; max-width: 92vw;
+  background: var(--paper); border-left: 1px solid var(--border2); box-shadow: -8px 0 28px rgba(0,0,0,0.16);
+  z-index: 100; transform: translateX(100%); transition: transform 0.22s ease; display: flex; flex-direction: column;
 }
-
 .history-drawer.open { transform: translateX(0); }
-
-.drawer-head {
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--border);
-  background: var(--warm);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.drawer-title {
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: var(--ink);
-}
-
-.drawer-body {
-  flex: 1;
-  overflow-y: auto;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.hist-empty {
-  color: var(--hint);
-  font-size: 13px;
-  text-align: center;
-  padding: 36px 16px;
-}
-
-.hist-item {
-  background: var(--card);
-  border: 1px solid var(--border2);
-  border-radius: var(--r);
-  padding: 12px;
-  cursor: pointer;
-  transition: border-color 0.15s;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
+.drawer-head { padding: 16px 20px; border-bottom: 1px solid var(--border); background: var(--warm); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.drawer-title { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--ink); }
+.drawer-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.hist-empty { color: var(--hint); font-size: 13px; text-align: center; padding: 36px 16px; }
+.hist-item { background: var(--card); border: 1px solid var(--border2); border-radius: var(--r); padding: 12px; cursor: pointer; transition: border-color 0.15s; display: flex; flex-direction: column; gap: 6px; }
 .hist-item:hover { border-color: var(--blue); }
-
-.hist-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 10px;
-  color: var(--muted);
-}
-
-.hist-mode {
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--blue);
-}
-
-.hist-snippet {
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--ink);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.hist-del {
-  background: none;
-  border: none;
-  color: var(--hint);
-  cursor: pointer;
-  font-size: 13px;
-  padding: 0 4px;
-  line-height: 1;
-}
-
+.hist-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; color: var(--muted); }
+.hist-mode { text-transform: uppercase; letter-spacing: 1px; color: var(--blue); }
+.hist-snippet { font-size: 12.5px; line-height: 1.5; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hist-del { background: none; border: none; color: var(--hint); cursor: pointer; font-size: 13px; padding: 0 4px; line-height: 1; }
 .hist-del:hover { color: var(--red); }
 
 /* ── RESPONSIVE ─────────────────────────────────── */
@@ -1170,6 +901,8 @@ input:checked + .toggle-track::after { transform: translateX(14px); }
   .config-banner input { max-width: 100%; }
   .shortcut-hint { display: none; }
   .gdoc-row { flex-direction: column; }
+  .toolbar-right { align-items: stretch; width: 100%; }
+  .btn-run { justify-content: center; }
 }
 </style>
 </head>
@@ -1217,35 +950,72 @@ input:checked + .toggle-track::after { transform: translateX(14px); }
     <div class="ch-divider"></div>
     <button class="ch-btn proof-btn" data-ch="proof" onclick="selCh(this)">✓ Formal Proofread</button>
     <button class="ch-btn deai-btn" data-ch="deai" onclick="selCh(this)">✨ De-AI</button>
-    <button class="ch-btn longform-btn" data-ch="longform" onclick="selCh(this)">📄 Long-Form De-AI</button>
-  </div>
-
-  <!-- Long-form loaded file / mode banner -->
-  <div class="doc-banner" id="docBanner">
-    <div class="doc-banner-left">
-      <span class="doc-pill">Long-Form De-AI</span>
-      <span id="docBannerText">Drop a .docx, .txt, .md file, import a Google Doc link, or paste multi-page text — large documents are automatically processed section-by-section with full structure preserved.</span>
-    </div>
-    <button class="pane-btn import-btn" onclick="openImportModal()">+ Import Doc / Google Doc</button>
   </div>
 
   <!-- Editor -->
-  <div class="editor">
+  <div class="editor" id="editorGrid">
     <!-- Input pane -->
     <div class="pane pane-left" id="inputPane">
       <div class="pane-head">
         <div class="pane-head-left">
-          <span class="pane-title">Input</span>
+          <span class="pane-title" id="inputPaneTitle">Input</span>
           <span class="wcount" id="inWC">0 words</span>
           <span class="chunk-badge" id="chunkBadge"></span>
         </div>
         <div class="pane-head-actions">
-          <button class="pane-btn import-btn" onclick="openImportModal()" title="Import .docx, .txt, .md, or Google Doc link">Import Doc</button>
           <button class="pane-btn" onclick="doPaste()" title="Paste from clipboard">Paste</button>
           <button class="pane-btn" onclick="clearInput()" title="Clear input">Clear</button>
         </div>
       </div>
-      <textarea id="inputTxt" placeholder="Paste your copy here, or drop a .docx / .txt / .md file directly into this box..."></textarea>
+
+      <!-- Long-Form Source Selector (appears when Long-Form toggle is ON) -->
+      <div class="lf-source-bar" id="lfSourceBar">
+        <div class="lf-source-top">
+          <div class="lf-source-tabs" role="tablist" aria-label="Long-form input method">
+            <button class="lf-tab active" id="lfTabText" onclick="setLongFormSource('text')">✎ Paste Text</button>
+            <button class="lf-tab" id="lfTabFile" onclick="setLongFormSource('file')">↑ Upload File</button>
+            <button class="lf-tab" id="lfTabGdoc" onclick="setLongFormSource('gdoc')">📄 Google Doc</button>
+          </div>
+          <span class="lf-badge">Full De-AI · Section Chunking</span>
+        </div>
+      </div>
+
+      <!-- Loaded document indicator strip -->
+      <div class="loaded-file-strip" id="loadedFileStrip">
+        <span id="loadedFileLabel">Loaded document</span>
+        <button class="pane-btn" onclick="clearLoadedDoc()">Replace</button>
+      </div>
+
+      <!-- Standard / Long-Form Textarea -->
+      <textarea id="inputTxt" placeholder="Paste your copy here..."></textarea>
+
+      <!-- Long-Form: Upload File Panel -->
+      <div class="lf-panel" id="lfFilePanel">
+        <div class="drop-zone" id="inlineDropZone" onclick="document.getElementById('docFileInput').click()">
+          <div class="drop-zone-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <div class="drop-zone-title">Drop a document here or click to upload</div>
+          <div class="drop-zone-sub">Supports Word &amp; Google Docs exports (<strong>.docx</strong>), plus <strong>.txt</strong>, <strong>.md</strong>, and <strong>.html</strong></div>
+          <input type="file" id="docFileInput" accept=".docx,.txt,.md,.markdown,.html,.htm" style="display:none" onchange="handleFileInput(event)">
+        </div>
+        <div class="lf-status" id="fileImportStatus"></div>
+      </div>
+
+      <!-- Long-Form: Google Doc Panel -->
+      <div class="lf-panel" id="lfGdocPanel">
+        <div class="gdoc-box">
+          <div class="gdoc-box-title">Import from Google Docs</div>
+          <div class="gdoc-row">
+            <input type="url" id="gdocUrlInput" placeholder="https://docs.google.com/document/d/..." spellcheck="false">
+            <button class="btn-purple" id="gdocFetchBtn" onclick="importGoogleDocUrl()">Load Doc</button>
+          </div>
+          <div class="gdoc-note">
+            Works directly for Google Docs shared as <strong>"Anyone with the link"</strong>. For private docs, use <em>File → Download → Microsoft Word (.docx)</em> in Google Docs and switch to the <strong>Upload File</strong> tab, or copy-paste into <strong>Paste Text</strong>.
+          </div>
+          <div class="lf-status" id="gdocImportStatus"></div>
+        </div>
+      </div>
     </div>
 
     <!-- Output pane -->
@@ -1311,51 +1081,31 @@ input:checked + .toggle-track::after { transform: translateX(14px); }
 
   <!-- Toolbar -->
   <div class="toolbar">
-    <div class="toolbar-left">
+    <div class="toolbar-toggles">
       <label class="toggle-label">
         <input type="checkbox" id="keepVoice">
         <div class="toggle-track"></div>
         Include "Keep My Voice" version
       </label>
-      <span class="shortcut-hint">Enter to run · Shift+Enter for new line · Drop .docx / .txt to import</span>
+      <label class="toggle-label longform-toggle">
+        <input type="checkbox" id="longFormToggle" onchange="toggleLongFormMode(this.checked)">
+        <div class="toggle-track purple-track"></div>
+        <span>Long-Form Document Mode <span class="toggle-sub">— drop text, upload a file, or load a Google Doc for full De-AI</span></span>
+      </label>
     </div>
-    <button class="btn-run" id="runBtn" onclick="handleRunClick()">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="5 3 19 12 5 21 5 3"/>
-      </svg>
-      Rewrite
-    </button>
+
+    <div class="toolbar-right">
+      <button class="btn-run" id="runBtn" onclick="handleRunClick()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        Rewrite
+      </button>
+      <span class="shortcut-hint" id="shortcutHint">Enter to run · Shift+Enter for new line</span>
+    </div>
   </div>
 
 </main>
-
-<!-- ══ IMPORT DOCUMENT / GOOGLE DOC MODAL ══ -->
-<div class="modal-backdrop" id="importModal" onclick="if(event.target===this) closeImportModal()">
-  <div class="modal-card" role="dialog" aria-modal="true" aria-label="Import Document">
-    <div class="modal-head">
-      <span class="modal-title">Import Long-Form Document</span>
-      <button class="pane-btn" onclick="closeImportModal()">Close</button>
-    </div>
-    <div class="modal-body">
-      <div class="drop-zone" id="modalDropZone" onclick="document.getElementById('docFileInput').click()">
-        <div class="drop-zone-title">Drop a file here or click to browse</div>
-        <div class="drop-zone-sub">Supports Google Docs exports (.docx), Word (.docx), .txt, .md, and .html</div>
-        <input type="file" id="docFileInput" accept=".docx,.txt,.md,.markdown,.html,.htm" style="display:none" onchange="handleFileInput(event)">
-      </div>
-
-      <div class="modal-divider">or paste a Google Doc link</div>
-
-      <div class="gdoc-row">
-        <input type="url" id="gdocUrlInput" placeholder="https://docs.google.com/document/d/..." spellcheck="false">
-        <button class="btn-purple" id="gdocFetchBtn" onclick="importGoogleDocUrl()">Load Doc</button>
-      </div>
-      <div class="modal-note">
-        Works directly for Google Docs shared as <strong>"Anyone with the link"</strong>. For private docs, use <em>File → Download → Microsoft Word (.docx)</em> (or <em>Plain Text</em>) in Google Docs and drop it above — or copy-paste directly into the editor.
-      </div>
-      <div class="modal-status" id="importStatus"></div>
-    </div>
-  </div>
-</div>
 
 <!-- ══ HISTORY DRAWER ══ -->
 <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleHistory(false)"></div>
@@ -1546,6 +1296,8 @@ function storeSet(key, val) {
 let apiKey = HARDCODED_KEY || storeGet('humanizer_groq_key', '');
 let selectedModel = storeGet('humanizer_model', DEFAULT_MODEL);
 let currentChannel = 'auto';
+let isLongFormMode = false;
+let longFormSource = 'text'; // 'text' | 'file' | 'gdoc'
 let viewMode = 'clean';
 let isRunning = false;
 let currentAbortController = null;
@@ -1577,7 +1329,7 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   setupDragDrop(document.getElementById('inputPane'));
-  setupDragDrop(document.getElementById('modalDropZone'));
+  setupDragDrop(document.getElementById('inlineDropZone'));
 
   updateStatus();
   renderHistory();
@@ -1633,7 +1385,7 @@ document.getElementById('apiKeyInput').addEventListener('keydown', e => {
   if (e.key === 'Enter') saveKey();
 });
 
-// ── Channel ────────────────────────────────────────────────
+// ── Channel & Long-Form Toggle ─────────────────────────────
 function selCh(btn) {
   document.querySelectorAll('.ch-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
@@ -1646,24 +1398,79 @@ function selectChannelByKey(ch) {
   if (target) selCh(target);
 }
 
+function toggleLongFormMode(enabled) {
+  isLongFormMode = Boolean(enabled);
+  document.getElementById('longFormToggle').checked = isLongFormMode;
+  document.getElementById('editorGrid').classList.toggle('longform-active', isLongFormMode);
+  document.getElementById('lfSourceBar').classList.toggle('visible', isLongFormMode);
+  document.getElementById('inputPaneTitle').textContent = isLongFormMode ? 'Long-Form Input' : 'Input';
+
+  if (isLongFormMode) {
+    // Default channel to De-AI unless user explicitly picked Formal Proofread
+    if (currentChannel !== 'deai' && currentChannel !== 'proof') {
+      selectChannelByKey('deai');
+    }
+    setLongFormSource(longFormSource);
+  } else {
+    // Restore standard textarea view
+    document.getElementById('inputTxt').classList.remove('hidden');
+    document.getElementById('lfFilePanel').classList.remove('active');
+    document.getElementById('lfGdocPanel').classList.remove('active');
+    document.getElementById('loadedFileStrip').classList.remove('visible');
+    document.getElementById('inputTxt').placeholder = 'Paste your copy here...';
+  }
+
+  updateRunButtonIdle();
+  updateLongFormUI();
+}
+
+function setLongFormSource(src) {
+  longFormSource = src;
+  document.getElementById('lfTabText').classList.toggle('active', src === 'text');
+  document.getElementById('lfTabFile').classList.toggle('active', src === 'file');
+  document.getElementById('lfTabGdoc').classList.toggle('active', src === 'gdoc');
+
+  const txtEl = document.getElementById('inputTxt');
+  const filePanel = document.getElementById('lfFilePanel');
+  const gdocPanel = document.getElementById('lfGdocPanel');
+
+  if (!isLongFormMode) {
+    txtEl.classList.remove('hidden');
+    filePanel.classList.remove('active');
+    gdocPanel.classList.remove('active');
+    return;
+  }
+
+  txtEl.classList.toggle('hidden', src !== 'text');
+  filePanel.classList.toggle('active', src === 'file');
+  gdocPanel.classList.toggle('active', src === 'gdoc');
+
+  if (src === 'text') {
+    txtEl.placeholder = 'Paste your long-form article, report, or document here (or drop a .docx / .txt file directly)...';
+  }
+}
+
+function updateRunButtonIdle() {
+  if (isRunning) return;
+  const btn = document.getElementById('runBtn');
+  btn.classList.remove('stop-mode');
+  btn.classList.toggle('longform-run', isLongFormMode);
+  const label = isLongFormMode
+    ? (currentChannel === 'proof' ? 'Proofread Document' : 'De-AI Document')
+    : 'Rewrite';
+  btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg> ${label}`;
+  document.getElementById('shortcutHint').textContent = isLongFormMode
+    ? 'Cmd/Ctrl+Enter to run · Auto-chunks large docs by section'
+    : 'Enter to run · Shift+Enter for new line';
+}
+
 function updateLongFormUI() {
   const words = countWords(document.getElementById('inputTxt').value);
-  const banner = document.getElementById('docBanner');
   const chunkBadge = document.getElementById('chunkBadge');
+  const strip = document.getElementById('loadedFileStrip');
 
-  const isLongMode = currentChannel === 'longform';
-  const willChunk = (isLongMode && words > CHUNK_WORD_TARGET) ||
+  const willChunk = (isLongFormMode && words > CHUNK_WORD_TARGET) ||
     ((currentChannel === 'deai' || currentChannel === 'proof') && words > AUTO_CHUNK_THRESHOLD);
-
-  banner.classList.toggle('visible', isLongMode || Boolean(loadedDocName));
-
-  if (loadedDocName) {
-    document.getElementById('docBannerText').textContent =
-      `Loaded "${loadedDocName}" (${words.toLocaleString()} words)${willChunk ? ' — will process automatically in sections to preserve full length & structure.' : '.'}`;
-  } else {
-    document.getElementById('docBannerText').textContent =
-      'Drop a .docx, .txt, .md file, import a Google Doc link, or paste multi-page text — large documents are automatically processed section-by-section with full structure preserved.';
-  }
 
   if (willChunk) {
     const chunks = splitIntoChunks(document.getElementById('inputTxt').value, CHUNK_WORD_TARGET);
@@ -1672,6 +1479,22 @@ function updateLongFormUI() {
   } else {
     chunkBadge.classList.remove('visible');
   }
+
+  if (isLongFormMode && loadedDocName && longFormSource === 'text') {
+    document.getElementById('loadedFileLabel').textContent = `✓ Loaded "${loadedDocName}" (${words.toLocaleString()} words)`;
+    strip.classList.add('visible');
+  } else {
+    strip.classList.remove('visible');
+  }
+
+  updateRunButtonIdle();
+}
+
+function clearLoadedDoc() {
+  loadedDocName = '';
+  document.getElementById('inputTxt').value = '';
+  updateInputWordCount();
+  setLongFormSource('file');
 }
 
 // ── Input helpers ──────────────────────────────────────────
@@ -1690,10 +1513,12 @@ async function doPaste() {
       const el = document.getElementById('inputTxt');
       el.value = text;
       loadedDocName = '';
+      if (isLongFormMode) setLongFormSource('text');
       updateInputWordCount();
       el.focus();
     }
   } catch {
+    if (isLongFormMode) setLongFormSource('text');
     document.getElementById('inputTxt').focus();
   }
 }
@@ -1703,7 +1528,7 @@ function clearInput() {
   el.value = '';
   loadedDocName = '';
   updateInputWordCount();
-  el.focus();
+  if (!isLongFormMode || longFormSource === 'text') el.focus();
 }
 
 function useOutputAsInput() {
@@ -1711,6 +1536,7 @@ function useOutputAsInput() {
   const el = document.getElementById('inputTxt');
   el.value = lastCleanOutput;
   loadedDocName = '';
+  if (isLongFormMode) setLongFormSource('text');
   updateInputWordCount();
   el.focus();
 }
@@ -1720,20 +1546,11 @@ function countWords(str) {
 }
 
 // ── Document Import (.docx, .txt, .md, .html, Google Docs) ─
-function openImportModal() {
-  document.getElementById('importStatus').className = 'modal-status';
-  document.getElementById('importStatus').textContent = '';
-  document.getElementById('importModal').classList.add('open');
-}
-
-function closeImportModal() {
-  document.getElementById('importModal').classList.remove('open');
-}
-
-function setImportStatus(msg, isOk = false) {
-  const el = document.getElementById('importStatus');
+function setLfStatus(targetId, msg, isOk = false) {
+  const el = document.getElementById(targetId);
+  if (!el) return;
   el.textContent = msg;
-  el.className = 'modal-status visible' + (isOk ? ' ok' : '');
+  el.className = 'lf-status visible' + (isOk ? ' ok' : '');
 }
 
 function setupDragDrop(el) {
@@ -1782,14 +1599,14 @@ async function importLocalFile(file) {
 
     text = text.replace(/\r\n/g, '\n').trim();
     if (!text) {
-      setImportStatus('No readable text found in that file.');
+      setLfStatus('fileImportStatus', 'No readable text found in that file.');
       return;
     }
 
+    document.getElementById('fileImportStatus').className = 'lf-status';
     loadImportedText(text, name);
-    closeImportModal();
   } catch (err) {
-    setImportStatus('Could not read file: ' + (err.message || err));
+    setLfStatus('fileImportStatus', 'Could not read file: ' + (err.message || err));
   }
 }
 
@@ -1797,7 +1614,7 @@ async function importGoogleDocUrl() {
   const urlVal = document.getElementById('gdocUrlInput').value.trim();
   const match = urlVal.match(/\/document\/d\/([a-zA-Z0-9_-]+)/);
   if (!match) {
-    setImportStatus('Paste a valid Google Docs URL (e.g. https://docs.google.com/document/d/...).');
+    setLfStatus('gdocImportStatus', 'Paste a valid Google Docs URL (e.g. https://docs.google.com/document/d/...).');
     return;
   }
 
@@ -1805,26 +1622,26 @@ async function importGoogleDocUrl() {
   const btn = document.getElementById('gdocFetchBtn');
   btn.disabled = true;
   btn.textContent = 'Loading...';
-  setImportStatus('Fetching Google Doc text...', true);
+  setLfStatus('gdocImportStatus', 'Fetching Google Doc text...', true);
 
   try {
     const exportUrl = `https://docs.google.com/document/d/${docId}/export?format=txt`;
     const resp = await fetch(exportUrl);
     if (!resp.ok) {
-      throw new Error(`HTTP ${resp.status} — make sure sharing is set to "Anyone with the link", or download as .docx and drop it above.`);
+      throw new Error(`HTTP ${resp.status} — make sure sharing is set to "Anyone with the link", or download as .docx and use Upload File.`);
     }
     const text = (await resp.text()).replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').trim();
     if (!text || text.startsWith('<!DOCTYPE html') || text.includes('<html')) {
-      throw new Error('This Google Doc is private. Share it as "Anyone with the link" or use File → Download → .docx and drop it above.');
+      throw new Error('This Google Doc is private. Share it as "Anyone with the link" or use File → Download → .docx and upload it in the Upload File tab.');
     }
-    loadImportedText(text, `Google Doc (${docId.slice(0, 8)}…)`);
     document.getElementById('gdocUrlInput').value = '';
-    closeImportModal();
+    document.getElementById('gdocImportStatus').className = 'lf-status';
+    loadImportedText(text, `Google Doc (${docId.slice(0, 8)}…)`);
   } catch (err) {
     const msg = err.message && err.message.includes('Failed to fetch')
-      ? 'Browser blocked direct Google Docs fetch (CORS or private doc). In Google Docs, click File → Download → Microsoft Word (.docx) or Plain Text (.txt) and drop it above.'
+      ? 'Browser blocked direct Google Docs fetch (CORS or private doc). In Google Docs, click File → Download → Microsoft Word (.docx) and drop it in the Upload File tab.'
       : err.message;
-    setImportStatus(msg);
+    setLfStatus('gdocImportStatus', msg);
   } finally {
     btn.disabled = false;
     btn.textContent = 'Load Doc';
@@ -1833,13 +1650,11 @@ async function importGoogleDocUrl() {
 
 function loadImportedText(text, docName) {
   loadedDocName = docName;
-  const el = document.getElementById('inputTxt');
-  el.value = text;
-  if (currentChannel !== 'longform' && currentChannel !== 'deai' && currentChannel !== 'proof') {
-    selectChannelByKey('longform');
-  } else {
-    updateLongFormUI();
+  document.getElementById('inputTxt').value = text;
+  if (!isLongFormMode) {
+    toggleLongFormMode(true);
   }
+  setLongFormSource('text');
   updateInputWordCount();
 }
 
@@ -1854,7 +1669,6 @@ async function extractDocxText(arrayBuffer) {
   const bytes = new Uint8Array(arrayBuffer);
   const view = new DataView(arrayBuffer);
 
-  // Locate End of Central Directory (EOCD: 0x06054b50)
   let eocdOffset = -1;
   for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65558); i--) {
     if (view.getUint32(i, true) === 0x06054b50) {
@@ -1938,7 +1752,6 @@ function splitIntoChunks(text, targetWords = CHUNK_WORD_TARGET) {
 
   for (const block of blocks) {
     const bWords = countWords(block);
-    // If a single block exceeds targetWords, split by single newlines
     if (bWords > targetWords * 1.4 && block.includes('\n')) {
       if (current.length) {
         chunks.push(current.join('\n\n'));
@@ -2035,9 +1848,7 @@ function setViewMode(mode) {
   viewMode = mode;
   document.getElementById('tabClean').classList.toggle('active', mode === 'clean');
   document.getElementById('tabDiff').classList.toggle('active', mode === 'diff');
-  if (lastRawOutput) {
-    renderOutput(lastRawOutput, true);
-  }
+  if (lastRawOutput) renderOutput(lastRawOutput, true);
 }
 
 function setOutputControlsEnabled(enabled) {
@@ -2075,18 +1886,20 @@ function runRefinement(kind) {
   runHumanizer({ sourceText: lastCleanOutput, refinementDirective: directive, diffBaseline: lastCleanOutput });
 }
 
-function buildChannelInstruction(channel, opts = {}) {
-  const effectiveChannel = channel === 'longform' ? 'deai' : channel;
-  if (effectiveChannel === 'auto') {
-    return 'Detect the channel from the content automatically.';
-  }
-  if (effectiveChannel === 'proof') {
-    return 'Mode is: Proofread. Do NOT rewrite or reformat. Only fix spelling, grammar, punctuation, and typos. Preserve all formatting exactly. Do NOT include a DETECTED line.';
-  }
-  if (effectiveChannel === 'deai') {
+function buildChannelInstruction(channel) {
+  if (isLongFormMode && channel !== 'proof') {
     return 'Mode is: De-AI. Apply all De-AI mode rules from the system prompt. Preserve ALL original structure, headings, lists, paragraph breaks, and meaning. Strip all AI writing patterns, replace banned words, fix punctuation. Do NOT include a DETECTED line.';
   }
-  const chName = effectiveChannel === 'text' ? 'Text Message' : effectiveChannel === 'slack' ? 'Slack/Teams' : 'Email';
+  if (channel === 'auto') {
+    return 'Detect the channel from the content automatically.';
+  }
+  if (channel === 'proof') {
+    return 'Mode is: Proofread. Do NOT rewrite or reformat. Only fix spelling, grammar, punctuation, and typos. Preserve all formatting exactly. Do NOT include a DETECTED line.';
+  }
+  if (channel === 'deai') {
+    return 'Mode is: De-AI. Apply all De-AI mode rules from the system prompt. Preserve ALL original structure, headings, lists, paragraph breaks, and meaning. Strip all AI writing patterns, replace banned words, fix punctuation. Do NOT include a DETECTED line.';
+  }
+  const chName = channel === 'text' ? 'Text Message' : channel === 'slack' ? 'Slack/Teams' : 'Email';
   return `Channel is: ${chName}. Do NOT include the DETECTED line.`;
 }
 
@@ -2165,7 +1978,12 @@ async function streamGroqCompletion(userMessage, signal, onToken, maxTokens = 40
 
 async function runHumanizer(opts = {}) {
   const input = (opts.sourceText !== undefined ? opts.sourceText : document.getElementById('inputTxt').value).trim();
-  if (!input) return;
+  if (!input) {
+    if (isLongFormMode && longFormSource !== 'text') {
+      showError('Upload a file, load a Google Doc, or switch to "Paste Text" to add your long-form document first.');
+    }
+    return;
+  }
 
   if (!apiKey) {
     document.getElementById('configBanner').classList.remove('collapsed');
@@ -2185,6 +2003,7 @@ async function runHumanizer(opts = {}) {
   isRunning = true;
   currentAbortController = new AbortController();
   const btn = document.getElementById('runBtn');
+  btn.classList.remove('longform-run');
   btn.classList.add('stop-mode');
   btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg> Stop`;
   updateStatus();
@@ -2198,7 +2017,7 @@ async function runHumanizer(opts = {}) {
 
   const words = countWords(input);
   const useChunkedLongForm = !opts.refinementDirective && (
-    (currentChannel === 'longform' && words > CHUNK_WORD_TARGET) ||
+    (isLongFormMode && words > CHUNK_WORD_TARGET) ||
     ((currentChannel === 'deai' || currentChannel === 'proof') && words > AUTO_CHUNK_THRESHOLD)
   );
 
@@ -2262,8 +2081,7 @@ async function runHumanizer(opts = {}) {
     isRunning = false;
     currentAbortController = null;
     setProgress(false);
-    btn.classList.remove('stop-mode');
-    btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg> Rewrite`;
+    updateRunButtonIdle();
     updateStatus();
 
     if (fullText) {
@@ -2278,7 +2096,7 @@ async function runHumanizer(opts = {}) {
         saveHistoryItem({
           id: Date.now(),
           timestamp: Date.now(),
-          channel: currentChannel,
+          channel: isLongFormMode ? 'longform' : currentChannel,
           model: selectedModel,
           input: lastInput,
           rawOutput: fullText,
@@ -2403,7 +2221,6 @@ function buildDiffHtml(oldText, newText) {
   const b = newText.match(/\S+|\s+/g) || [];
 
   if (a.length * b.length > 250000) {
-    // Paragraph-by-paragraph diff for long-form docs so diff stays fast and readable
     const oldParas = oldText.split(/\n{2,}/);
     const newParas = newText.split(/\n{2,}/);
     const maxLen = Math.max(oldParas.length, newParas.length);
@@ -2436,16 +2253,9 @@ function buildDiffHtml(oldText, newText) {
   const ops = [];
   let i = 0, j = 0;
   while (i < m && j < n) {
-    if (a[i] === b[j]) {
-      ops.push({ type: 'eq', text: a[i] });
-      i++; j++;
-    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
-      ops.push({ type: 'del', text: a[i] });
-      i++;
-    } else {
-      ops.push({ type: 'ins', text: b[j] });
-      j++;
-    }
+    if (a[i] === b[j]) { ops.push({ type: 'eq', text: a[i] }); i++; j++; }
+    else if (dp[i + 1][j] >= dp[i][j + 1]) { ops.push({ type: 'del', text: a[i] }); i++; }
+    else { ops.push({ type: 'ins', text: b[j] }); j++; }
   }
   while (i < m) ops.push({ type: 'del', text: a[i++] });
   while (j < n) ops.push({ type: 'ins', text: b[j++] });
@@ -2476,7 +2286,6 @@ function loadHistory() {
 function saveHistoryItem(item) {
   const list = loadHistory().filter(x => x.id !== item.id);
   list.unshift(item);
-  // Cap very huge docs in localStorage so quota isn't exceeded
   const trimmed = list.slice(0, MAX_HISTORY).map(entry => ({
     ...entry,
     input: (entry.input || '').slice(0, 40000),
@@ -2503,7 +2312,14 @@ function restoreHistoryItem(id) {
   const item = loadHistory().find(x => x.id === id);
   if (!item) return;
 
-  selectChannelByKey(item.channel || 'auto');
+  if (item.channel === 'longform') {
+    toggleLongFormMode(true);
+    setLongFormSource('text');
+  } else {
+    toggleLongFormMode(false);
+    selectChannelByKey(item.channel || 'auto');
+  }
+
   document.getElementById('inputTxt').value = item.input || '';
   loadedDocName = '';
   updateInputWordCount();
@@ -2582,17 +2398,14 @@ document.getElementById('inputTxt').addEventListener('keydown', e => {
     return;
   }
   const isTouchLike = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 860;
-  if (!isTouchLike && e.key === 'Enter' && !e.shiftKey) {
+  if (!isLongFormMode && !isTouchLike && e.key === 'Enter' && !e.shiftKey) {
     e.preventDefault();
     if (!isRunning) runHumanizer();
   }
 });
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    toggleHistory(false);
-    closeImportModal();
-  }
+  if (e.key === 'Escape') toggleHistory(false);
 });
 </script>
 <script>
