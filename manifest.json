@@ -2,12 +2,12 @@
   "name": "Humanizer by Shawn Spainhour",
   "short_name": "Humanizer",
   "description": "AI-powered copy rewriting and proofreading tool",
-  "start_url": "/humanizer/",
-  "scope": "/humanizer/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f7f5f0",
   "theme_color": "#111110",
-  "orientation": "landscape",
+  "orientation": "any",
   "icons": [
     {
       "src": "icon.png",

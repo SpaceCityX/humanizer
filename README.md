@@ -21,18 +21,22 @@ Every output includes a **QA/QC Summary** with word count, AI detection risk, to
 | **Slack / Teams** | Internal chat, polished but conversational |
 | **Email** | Professional emails with proper structure and sign-off |
 | **Formal Proofread** | Reports, slides, and documents — fixes errors without rewriting |
+| **De-AI** | Strips common AI phrasing & punctuation tells while preserving exact structure |
 
 ---
 
 ## Features
 
-- **Channel-aware rewriting** — different rules for Text, Slack, and Email
-- **Auto-detect** — identifies content type and announces it so you can verify
-- **Formal Proofread mode** — spell check, grammar, and punctuation only; preserves all formatting
-- **"Keep My Voice" toggle** — generates a second version that preserves your phrasing but cleans it up
+- **Channel-aware rewriting** — tailored rules for Text, Slack/Teams, Email, Formal Proofread, and De-AI
+- **Inline Diff View (`Clean` | `Diff`)** — highlights exact word-level additions and removals
+- **Groq Model Selector** — switch between `GPT-OSS 120B`, `Llama 3.3 70B`, and `Llama 3.1 8B Fast`
+- **One-Click Refinements** — quickly adjust any rewrite to be *Shorter*, *Warmer*, *More Direct*, or *More Formal*
+- **"Keep My Voice" toggle** — generates a second minimally edited version with its own Copy button
 - **QA/QC Summary** — appears after every rewrite across all modes
-- **Streaming output** — results appear in real time as they're generated
-- **Enter to run** — press Enter to rewrite, Shift+Enter for a new line
+- **Local History Drawer** — saves your last 15 rewrites locally on your device
+- **Dark Mode** — toggle between warm paper light mode and charcoal dark mode
+- **Streaming output & Stop button** — real-time streaming with instant cancel support
+- **Mobile & Android APK ready** — responsive touch controls, PWA support, and Capacitor Android builds
 
 ---
 
@@ -42,47 +46,18 @@ Every output includes a **QA/QC Summary** with word count, AI detection risk, to
 Go to [console.groq.com](https://console.groq.com), sign up, and create an API key. It's free.
 
 ### 2. Open the app
-Visit your GitHub Pages URL or open `index.html` locally in any browser.
+Visit your GitHub Pages URL, install the Android APK from GitHub Releases, or open `index.html` locally in any browser.
 
 ### 3. Enter your key
-Paste your Groq API key (`gsk_...`) into the **Groq API Key** field at the top and click **Save Key**. The green dot confirms it's active. Your key is stored in your browser locally and never transmitted anywhere except Groq's API.
-
----
-
-## Hardcoding Your Key (Optional)
-
-If you want the key pre-loaded every time without entering it, open `index.html` in a text editor and find this line near the bottom:
-
-```js
-const HARDCODED_KEY = '';
-```
-
-Change it to:
-
-```js
-const HARDCODED_KEY = 'gsk_your_key_here';
-```
-
-Save and reload. The key field will be pre-filled automatically.
-
-> **Note:** If you share this file or make the repo public with a hardcoded key, anyone can see and use your key. Keep the repo private or leave the field blank if sharing.
+Paste your Groq API key (`gsk_...`) into the **Groq API Key** field at the top and click **Save Key**. The banner collapses into a compact **Key ✓** badge once saved. Your key is stored locally in your browser and sent only to Groq's API.
 
 ---
 
 ## Powered By
 
 - **[Groq](https://groq.com)** — fast inference API (free tier)
-- **Llama 3.3 70B** — the underlying language model
-- No frameworks, no dependencies, no build step — just one HTML file
-
----
-
-## Hosting on GitHub Pages
-
-1. Upload `index.html` to a GitHub repository
-2. Go to **Settings → Pages**
-3. Set source to **Deploy from branch → main → / (root)**
-4. Your tool will be live at `https://yourusername.github.io/repo-name`
+- **GPT-OSS 120B / Llama 3.3 70B / Llama 3.1 8B** — selectable directly in the header
+- No frameworks, no build step for web — just one HTML file, plus Capacitor 6 for Android APK builds
 
 ---
 
