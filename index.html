@@ -195,45 +195,98 @@ header {
 .config-banner {
   background: var(--warm);
   border-bottom: 1px solid var(--border);
-  padding: 12px 40px;
+  padding: 14px 40px;
   display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 10px;
 }
 .config-banner.collapsed { display: none; }
+
+.config-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 
 .config-banner label {
   font-family: 'Geist Mono', ui-monospace, monospace;
   font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: 1.6px;
   color: var(--muted);
   white-space: nowrap;
 }
 
-.config-banner input {
-  flex: 1;
-  min-width: 180px;
-  max-width: 420px;
+.config-select {
   background: var(--card);
   border: 1px solid var(--border2);
   border-radius: var(--r);
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  outline: none;
+  cursor: pointer;
+}
+.config-select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+
+.key-input-wrap {
+  flex: 1;
+  min-width: 200px;
+  max-width: 390px;
+  display: flex;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.key-input-wrap:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+
+.key-input-wrap input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
   padding: 8px 12px;
   font-family: 'Geist Mono', ui-monospace, monospace;
   font-size: 12px;
   color: var(--ink);
   outline: none;
-  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-.config-banner input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+.btn-eye {
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  color: var(--hint);
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+}
+.btn-eye:hover { color: var(--ink); }
+
+.name-input {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: var(--ink);
+  width: 180px;
+  outline: none;
+}
+.name-input:focus { border-color: var(--blue); }
 
 .btn-save-key {
   background: var(--ink);
   color: var(--paper);
   border: none;
-  padding: 8px 18px;
+  padding: 8px 16px;
   border-radius: var(--r);
   font-family: inherit;
   font-size: 13px;
@@ -244,9 +297,60 @@ header {
 }
 .btn-save-key:hover { opacity: 0.78; }
 
-.config-hint { font-size: 12px; color: var(--hint); white-space: nowrap; }
-.config-hint a { color: var(--blue); text-decoration: none; }
-.config-hint a:hover { text-decoration: underline; }
+.btn-key-secondary {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--border2);
+  padding: 7px 13px;
+  border-radius: var(--r);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.btn-key-secondary:hover { border-color: var(--ink); }
+.btn-key-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-key-secondary.danger:hover { border-color: var(--red); color: var(--red); }
+
+.config-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 2px;
+  border-top: 1px dashed var(--border);
+}
+
+.config-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.config-links a { color: var(--blue); text-decoration: none; font-weight: 500; }
+.config-links a:hover { text-decoration: underline; }
+.config-sep { color: var(--hint); }
+.config-privacy { color: var(--hint); font-size: 11.5px; }
+
+.config-user-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.key-test-status {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+.key-test-status.ok { color: var(--green); }
+.key-test-status.err { color: var(--red); }
 
 /* ── MAIN ───────────────────────────────────────── */
 main {
@@ -914,15 +1018,11 @@ input:checked + .toggle-track::after { transform: translateX(15px); }
     <span class="logo-sub">by Shawn Spainhour</span>
   </div>
   <div class="header-right">
-    <div class="model-badge" title="Select Groq model">
+    <div class="model-badge" title="Select AI model">
       <div class="status-dot" id="statusDot"></div>
-      <select class="model-select" id="modelSelect" aria-label="Groq Model">
-        <option value="openai/gpt-oss-120b">GPT-OSS 120B</option>
-        <option value="llama-3.3-70b-versatile">Llama 3.3 70B</option>
-        <option value="llama-3.1-8b-instant">Llama 3.1 8B Fast</option>
-      </select>
+      <select class="model-select" id="modelSelect" aria-label="AI Model"></select>
     </div>
-    <button class="hdr-btn" id="keyToggleBtn" onclick="toggleKeyBanner()" title="Manage Groq API key">API Key</button>
+    <button class="hdr-btn" id="keyToggleBtn" onclick="toggleKeyBanner()" title="Manage AI provider & API key">API Key</button>
     <button class="hdr-btn" id="historyBtn" onclick="toggleHistory(true)" title="Recent rewrites">
       History <span class="hist-count" id="histCount" style="display:none">0</span>
     </button>
@@ -930,12 +1030,35 @@ input:checked + .toggle-track::after { transform: translateX(15px); }
   </div>
 </header>
 
-<!-- ══ CONFIG BANNER ══ -->
+<!-- ══ CONFIG BANNER (MULTI-PROVIDER BYOK + PERSONALIZATION) ══ -->
 <div class="config-banner" id="configBanner">
-  <label for="apiKeyInput">Groq API Key</label>
-  <input type="password" id="apiKeyInput" placeholder="gsk_..." autocomplete="off" spellcheck="false">
-  <button class="btn-save-key" onclick="saveKey()">Save Key</button>
-  <span class="config-hint">Get a free key at <a href="https://console.groq.com" target="_blank" rel="noopener noreferrer">console.groq.com</a></span>
+  <div class="config-row">
+    <label for="providerSelect">Provider</label>
+    <select class="config-select" id="providerSelect" onchange="changeProvider(this.value)" aria-label="AI Provider">
+      <option value="groq">Groq (Free Tier)</option>
+      <option value="gemini">Google Gemini (Free Tier)</option>
+      <option value="openai">OpenAI</option>
+      <option value="openrouter">OpenRouter (Claude / GPT / More)</option>
+    </select>
+
+    <div class="key-input-wrap">
+      <input type="password" id="apiKeyInput" placeholder="gsk_..." autocomplete="off" spellcheck="false" aria-label="API Key">
+      <button class="btn-eye" type="button" id="eyeBtn" onclick="toggleKeyVisibility()" title="Show or hide key">Show</button>
+    </div>
+
+    <button class="btn-save-key" onclick="saveKey()">Save Key</button>
+    <button class="btn-key-secondary" id="testKeyBtn" onclick="testApiKey()">Test Key</button>
+    <button class="btn-key-secondary danger" onclick="clearCurrentKey()" title="Remove saved key for this provider">Clear</button>
+    <span class="key-test-status" id="keyTestStatus"></span>
+  </div>
+
+  <div class="config-meta">
+    <div class="config-links" id="providerLinks"></div>
+    <div class="config-user-wrap">
+      <label for="userNameInput">Your Name</label>
+      <input class="name-input" type="text" id="userNameInput" placeholder="Optional (email sign-off)" autocomplete="name">
+    </div>
+  </div>
 </div>
 
 <main>
@@ -1306,9 +1429,102 @@ function storeSet(key, val) {
   } catch {}
 }
 
+// ── Multi-Provider BYOK Registry ───────────────────────────
+const PROVIDERS = {
+  groq: {
+    name: 'Groq',
+    endpoint: 'https://api.groq.com/openai/v1/chat/completions',
+    placeholder: 'gsk_...',
+    storageKey: 'humanizer_key_groq',
+    legacyKey: 'humanizer_groq_key',
+    keyUrl: 'https://console.groq.com/keys',
+    keyLabel: 'Get free Groq key',
+    dedicatedUrl: 'https://console.groq.com/settings/billing',
+    dedicatedLabel: 'Upgrade to Dev Tier (higher limits)',
+    models: [
+      { id: 'openai/gpt-oss-120b', label: 'Groq · GPT-OSS 120B' },
+      { id: 'llama-3.3-70b-versatile', label: 'Groq · Llama 3.3 70B' },
+      { id: 'llama-3.1-8b-instant', label: 'Groq · Llama 3.1 8B Fast' }
+    ]
+  },
+  gemini: {
+    name: 'Gemini',
+    endpoint: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+    placeholder: 'AIza...',
+    storageKey: 'humanizer_key_gemini',
+    keyUrl: 'https://aistudio.google.com/apikey',
+    keyLabel: 'Get free Gemini key',
+    dedicatedUrl: 'https://aistudio.google.com/spend',
+    dedicatedLabel: 'Enable Paid Tier (dedicated quota)',
+    models: [
+      { id: 'gemini-2.5-flash', label: 'Gemini · 2.5 Flash' },
+      { id: 'gemini-2.5-pro', label: 'Gemini · 2.5 Pro' }
+    ]
+  },
+  openai: {
+    name: 'OpenAI',
+    endpoint: 'https://api.openai.com/v1/chat/completions',
+    placeholder: 'sk-...',
+    storageKey: 'humanizer_key_openai',
+    keyUrl: 'https://platform.openai.com/api-keys',
+    keyLabel: 'Get OpenAI key',
+    dedicatedUrl: 'https://platform.openai.com/settings/organization/billing/overview',
+    dedicatedLabel: 'OpenAI Billing & Usage Tiers',
+    models: [
+      { id: 'gpt-4o-mini', label: 'OpenAI · GPT-4o mini' },
+      { id: 'gpt-4.1-mini', label: 'OpenAI · GPT-4.1 mini' },
+      { id: 'gpt-4o', label: 'OpenAI · GPT-4o' }
+    ]
+  },
+  openrouter: {
+    name: 'OpenRouter',
+    endpoint: 'https://openrouter.ai/api/v1/chat/completions',
+    placeholder: 'sk-or-...',
+    storageKey: 'humanizer_key_openrouter',
+    keyUrl: 'https://openrouter.ai/keys',
+    keyLabel: 'Get OpenRouter key',
+    dedicatedUrl: 'https://openrouter.ai/settings/credits',
+    dedicatedLabel: 'Add Credits / Dedicated Limits',
+    extraHeaders: () => ({
+      'HTTP-Referer': location.origin || 'https://spacecityx.github.io',
+      'X-Title': 'Humanizer'
+    }),
+    models: [
+      { id: 'anthropic/claude-sonnet-4', label: 'OpenRouter · Claude Sonnet 4' },
+      { id: 'openai/gpt-4o-mini', label: 'OpenRouter · GPT-4o mini' },
+      { id: 'meta-llama/llama-3.3-70b-instruct', label: 'OpenRouter · Llama 3.3 70B' }
+    ]
+  }
+};
+
+function getProviderConfig(id = selectedProvider) {
+  return PROVIDERS[id] || PROVIDERS.groq;
+}
+
+function loadProviderKey(providerId) {
+  const cfg = getProviderConfig(providerId);
+  const direct = storeGet(cfg.storageKey, '');
+  if (direct) return direct;
+  if (cfg.legacyKey) {
+    const legacy = storeGet(cfg.legacyKey, '');
+    if (legacy) return legacy;
+  }
+  return providerId === 'groq' ? HARDCODED_KEY : '';
+}
+
+function saveProviderKey(providerId, val) {
+  const cfg = getProviderConfig(providerId);
+  storeSet(cfg.storageKey, val);
+  if (cfg.legacyKey) storeSet(cfg.legacyKey, val);
+}
+
 // ── State ──────────────────────────────────────────────────
-let apiKey = HARDCODED_KEY || storeGet('humanizer_groq_key', '');
-let selectedModel = storeGet('humanizer_model', DEFAULT_MODEL);
+let selectedProvider = storeGet('humanizer_provider', 'groq');
+if (!PROVIDERS[selectedProvider]) selectedProvider = 'groq';
+let apiKey = loadProviderKey(selectedProvider);
+let selectedModel = storeGet('humanizer_model_' + selectedProvider, '') ||
+  (selectedProvider === 'groq' ? storeGet('humanizer_model', DEFAULT_MODEL) : '');
+let userName = storeGet('humanizer_user_name', '');
 let currentChannel = 'auto';
 let isLongFormMode = false;
 let longFormSource = 'text'; // 'text' | 'file' | 'gdoc'
@@ -1326,19 +1542,26 @@ let lastV2Output = '';
 window.addEventListener('DOMContentLoaded', () => {
   applyTheme(storeGet('humanizer_theme', 'light'));
 
-  const modelEl = document.getElementById('modelSelect');
-  if ([...modelEl.options].some(o => o.value === selectedModel)) {
-    modelEl.value = selectedModel;
-  } else {
-    selectedModel = DEFAULT_MODEL;
-  }
-  modelEl.addEventListener('change', () => {
-    selectedModel = modelEl.value;
-    storeSet('humanizer_model', selectedModel);
+  document.getElementById('providerSelect').value = selectedProvider;
+  renderModelOptions();
+  renderProviderLinks();
+
+  document.getElementById('modelSelect').addEventListener('change', e => {
+    selectedModel = e.target.value;
+    storeSet('humanizer_model_' + selectedProvider, selectedModel);
   });
 
+  const nameEl = document.getElementById('userNameInput');
+  nameEl.value = userName;
+  nameEl.addEventListener('input', () => {
+    userName = nameEl.value.trim();
+    storeSet('humanizer_user_name', userName);
+  });
+
+  const keyInput = document.getElementById('apiKeyInput');
+  keyInput.placeholder = getProviderConfig().placeholder;
   if (apiKey) {
-    document.getElementById('apiKeyInput').value = apiKey;
+    keyInput.value = apiKey;
     document.getElementById('configBanner').classList.add('collapsed');
   }
 
@@ -1362,7 +1585,51 @@ function toggleTheme() {
   storeSet('humanizer_theme', next);
 }
 
-// ── Key management ─────────────────────────────────────────
+// ── Provider & Key management ──────────────────────────────
+function renderModelOptions() {
+  const cfg = getProviderConfig();
+  const modelEl = document.getElementById('modelSelect');
+  modelEl.innerHTML = cfg.models
+    .map(m => `<option value="${esc(m.id)}">${esc(m.label)}</option>`)
+    .join('');
+
+  const savedForProvider = storeGet('humanizer_model_' + selectedProvider, '');
+  const validId = cfg.models.some(m => m.id === savedForProvider)
+    ? savedForProvider
+    : (cfg.models.some(m => m.id === selectedModel) ? selectedModel : cfg.models[0].id);
+
+  selectedModel = validId;
+  modelEl.value = selectedModel;
+}
+
+function renderProviderLinks() {
+  const cfg = getProviderConfig();
+  const el = document.getElementById('providerLinks');
+  el.innerHTML = `
+    <a href="${cfg.keyUrl}" target="_blank" rel="noopener noreferrer">${esc(cfg.keyLabel)} ↗</a>
+    <span class="config-sep">·</span>
+    <a href="${cfg.dedicatedUrl}" target="_blank" rel="noopener noreferrer">${esc(cfg.dedicatedLabel)} ↗</a>
+    <span class="config-sep">·</span>
+    <span class="config-privacy">Stored only in your browser — each user uses their own key</span>
+  `;
+}
+
+function changeProvider(providerId) {
+  if (!PROVIDERS[providerId]) return;
+  selectedProvider = providerId;
+  storeSet('humanizer_provider', selectedProvider);
+  apiKey = loadProviderKey(selectedProvider);
+
+  const keyInput = document.getElementById('apiKeyInput');
+  keyInput.value = apiKey;
+  keyInput.placeholder = getProviderConfig().placeholder;
+  setKeyTestStatus('');
+
+  renderModelOptions();
+  renderProviderLinks();
+  updateStatus();
+}
+
 function toggleKeyBanner() {
   const banner = document.getElementById('configBanner');
   banner.classList.toggle('collapsed');
@@ -1371,26 +1638,120 @@ function toggleKeyBanner() {
   }
 }
 
+function toggleKeyVisibility() {
+  const input = document.getElementById('apiKeyInput');
+  const btn = document.getElementById('eyeBtn');
+  const showing = input.type === 'text';
+  input.type = showing ? 'password' : 'text';
+  btn.textContent = showing ? 'Show' : 'Hide';
+}
+
+function setKeyTestStatus(msg, state = '') {
+  const el = document.getElementById('keyTestStatus');
+  if (!el) return;
+  el.textContent = msg;
+  el.className = 'key-test-status' + (state ? ' ' + state : '');
+}
+
 function saveKey() {
   const val = document.getElementById('apiKeyInput').value.trim();
   apiKey = val;
-  storeSet('humanizer_groq_key', val);
+  saveProviderKey(selectedProvider, val);
+  setKeyTestStatus(apiKey ? 'Saved locally ✓' : 'Key cleared', apiKey ? 'ok' : '');
   updateStatus();
   if (apiKey) {
-    document.getElementById('configBanner').classList.add('collapsed');
+    setTimeout(() => {
+      document.getElementById('configBanner').classList.add('collapsed');
+    }, 500);
   }
+}
+
+function clearCurrentKey() {
+  document.getElementById('apiKeyInput').value = '';
+  apiKey = '';
+  saveProviderKey(selectedProvider, '');
+  setKeyTestStatus('Key removed');
+  updateStatus();
+}
+
+async function testApiKey() {
+  const inputVal = document.getElementById('apiKeyInput').value.trim();
+  const keyToTest = inputVal || apiKey;
+  const cfg = getProviderConfig();
+
+  if (!keyToTest) {
+    setKeyTestStatus(`Paste your ${cfg.name} key first`, 'err');
+    return;
+  }
+
+  const btn = document.getElementById('testKeyBtn');
+  btn.disabled = true;
+  btn.textContent = 'Testing...';
+  setKeyTestStatus(`Checking ${cfg.name}...`);
+
+  try {
+    const headers = {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + keyToTest,
+      ...(cfg.extraHeaders ? cfg.extraHeaders() : {})
+    };
+    const resp = await fetch(cfg.endpoint, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        model: selectedModel,
+        max_tokens: 5,
+        stream: false,
+        messages: [{ role: 'user', content: 'Reply OK' }]
+      })
+    });
+    if (!resp.ok) {
+      let msg = `HTTP ${resp.status}`;
+      try {
+        const err = await resp.json();
+        if (err.error?.message) msg = err.error.message;
+      } catch {}
+      throw new Error(msg);
+    }
+    apiKey = keyToTest;
+    saveProviderKey(selectedProvider, keyToTest);
+    updateStatus();
+    setKeyTestStatus(`✓ ${cfg.name} key verified & saved`, 'ok');
+  } catch (err) {
+    setKeyTestStatus('✗ ' + (err.message || 'Verification failed'), 'err');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Test Key';
+  }
+}
+
+function getPersonalizedPrompt(basePrompt) {
+  let prompt = basePrompt;
+  const activeName = (userName || '').trim();
+  if (activeName) {
+    prompt = prompt
+      .replace(/designed for Shawn Spainhour/g, `designed for ${activeName}`)
+      .replace(/for Shawn Spainhour/g, `for ${activeName}`)
+      .replace(/Shawn's original phrasing/g, `${activeName}'s original phrasing`)
+      .replace(
+        'followed by "Sincerely," then leave a blank line for the sender name.',
+        `followed by "Sincerely," then a newline and "${activeName}".`
+      );
+  }
+  return prompt;
 }
 
 function updateStatus() {
   const dot = document.getElementById('statusDot');
   dot.className = 'status-dot' + (isRunning ? ' busy' : apiKey ? ' ready' : '');
 
+  const cfg = getProviderConfig();
   const keyBtn = document.getElementById('keyToggleBtn');
   if (apiKey) {
-    keyBtn.textContent = 'Key ✓';
+    keyBtn.textContent = `${cfg.name} Key ✓`;
     keyBtn.classList.add('key-ready');
   } else {
-    keyBtn.textContent = 'API Key';
+    keyBtn.textContent = `Setup ${cfg.name} Key`;
     keyBtn.classList.remove('key-ready');
   }
 }
@@ -1978,20 +2339,23 @@ function sleepWithCountdown(totalMs, signal, onTick) {
 }
 
 async function streamGroqCompletion(userMessage, signal, onToken, opts = {}) {
+  const cfg = getProviderConfig();
   const maxTokens = opts.maxTokens || 2048;
-  const systemPrompt = opts.systemPrompt || SYSTEM_PROMPT;
+  const systemPrompt = getPersonalizedPrompt(opts.systemPrompt || SYSTEM_PROMPT);
   const onRateLimitTick = opts.onRateLimitTick || null;
   const maxRetries = 5;
 
   let response = null;
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    const headers = {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + apiKey,
+      ...(cfg.extraHeaders ? cfg.extraHeaders() : {})
+    };
+    response = await fetch(cfg.endpoint, {
       method: 'POST',
       signal,
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + apiKey
-      },
+      headers,
       body: JSON.stringify({
         model: selectedModel,
         max_tokens: maxTokens,
@@ -2005,7 +2369,7 @@ async function streamGroqCompletion(userMessage, signal, onToken, opts = {}) {
 
     if (response.ok) break;
 
-    let msg = 'Groq API error ' + response.status;
+    let msg = `${cfg.name} API error ` + response.status;
     try {
       const errData = await response.json();
       if (errData.error?.message) msg = errData.error.message;
@@ -2076,9 +2440,10 @@ async function runHumanizer(opts = {}) {
     return;
   }
 
+  const cfg = getProviderConfig();
   if (!apiKey) {
     document.getElementById('configBanner').classList.remove('collapsed');
-    showError('Paste your Groq API key in the banner above and click Save Key.');
+    showError(`Paste your ${cfg.name} API key in the banner above and click Save Key (or switch providers).`);
     return;
   }
 
@@ -2143,7 +2508,7 @@ async function runHumanizer(opts = {}) {
             systemPrompt: compactPrompt,
             maxTokens: chunkMaxTokens,
             onRateLimitTick: secs => {
-              setProgress(true, `Groq rate limit pause — resuming section ${i + 1} of ${chunks.length} in ${secs}s...`, pct);
+              setProgress(true, `${cfg.name} rate limit pause — resuming section ${i + 1} of ${chunks.length} in ${secs}s...`, pct);
             }
           }
         );
@@ -2178,7 +2543,7 @@ async function runHumanizer(opts = {}) {
           systemPrompt: SYSTEM_PROMPT,
           maxTokens: singleMaxTokens,
           onRateLimitTick: secs => {
-            setProgress(true, `Groq rate limit pause — retrying automatically in ${secs}s...`, 50);
+            setProgress(true, `${cfg.name} rate limit pause — retrying automatically in ${secs}s...`, 50);
           }
         }
       );
