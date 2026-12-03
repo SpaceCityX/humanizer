@@ -1130,8 +1130,8 @@ const HARDCODED_KEY = '';
 
 const DEFAULT_MODEL = 'openai/gpt-oss-120b';
 const MAX_HISTORY = 15;
-const CHUNK_WORD_TARGET = 750;
-const AUTO_CHUNK_THRESHOLD = 900;
+const CHUNK_WORD_TARGET = 550;
+const AUTO_CHUNK_THRESHOLD = 700;
 
 const CHANNEL_LABELS = {
   auto: 'Auto-detect',
@@ -1277,6 +1277,20 @@ TONE:
 - Replace overly formal synonyms with plain English
 - Reduce corporate-speak and buzzwords that feel AI-generated
 - The result should read like a smart capable human wrote it naturally`;
+
+// Compact mode-specific prompts for multi-section long-form processing (saves ~900 tokens per chunk)
+const LONGFORM_DEAI_PROMPT = `You are a De-AI copy editor for Shawn Spainhour. Output ONLY the cleaned section text—no intro, no commentary, no DETECTED line, no QA block.
+CRITICAL: Preserve ALL original structure and formatting exactly (bullets, numbered lists, arrow lines, headings, references, paragraph breaks). Never convert lists to prose, never merge/add/remove/reorder sections.
+Targeted line-level fixes ONLY:
+- Punctuation: remove em dashes (—) using commas/periods; remove ellipses (…); remove dramatic colons (keep list colons); replace excessive exclamation marks with periods.
+- Patterns: shorten overly symmetrical sentences; remove "not only... but also" and transitional rhetorical questions; vary sentence length naturally.
+- Replace AI buzzwords with plain English: delve→look at/explore/dig into; leverage/utilize→use; groundbreaking→new/important; seamless(ly)→smooth/easy; robust→strong/solid; foster→build/grow; elevate→improve; journey→process/path; landscape→field/space; ecosystem→environment/network; transformative→significant/major; cutting-edge→modern/new; game-changer→major shift; paramount→critical; "it is worth noting"/"as we know"/"needless to say"/"it goes without saying"→remove; "in today's world/landscape"→today/now; "moving forward"→from here/next; "at the end of the day"→ultimately/in the end; "in conclusion"→remove or plain transition.
+- Tone: plain, direct, natural human English. Preserve original meaning and length.`;
+
+const LONGFORM_PROOFREAD_PROMPT = `You are a formal proofreader for Shawn Spainhour. Output ONLY the proofread section text—no intro, no commentary, no DETECTED line, no QA block.
+- Do NOT rewrite, restructure, reformat, or change tone.
+- Preserve ALL formatting exactly (bullets, numbered lists, headings, line breaks, paragraphs).
+- Fix ONLY spelling, grammar, punctuation inconsistencies, capitalization, and obvious typos. If nothing needs fixing, return the text unchanged.`;
 
 // ── Safe Storage ───────────────────────────────────────────
 function storeGet(key, fallback = '') {
@@ -1750,29 +1764,33 @@ function splitIntoChunks(text, targetWords = CHUNK_WORD_TARGET) {
   let current = [];
   let currentWords = 0;
 
+  const pushLargeBlock = (block, sep) => {
+    const pieces = sep === '\n' ? block.split('\n') : block.split(/(?<=[.!?])\s+/);
+    let buf = [];
+    let bufWords = 0;
+    for (const piece of pieces) {
+      const pw = countWords(piece);
+      if (buf.length && bufWords + pw > targetWords) {
+        chunks.push(buf.join(sep));
+        buf = [piece];
+        bufWords = pw;
+      } else {
+        buf.push(piece);
+        bufWords += pw;
+      }
+    }
+    if (buf.length) chunks.push(buf.join(sep));
+  };
+
   for (const block of blocks) {
     const bWords = countWords(block);
-    if (bWords > targetWords * 1.4 && block.includes('\n')) {
+    if (bWords > targetWords * 1.25) {
       if (current.length) {
         chunks.push(current.join('\n\n'));
         current = [];
         currentWords = 0;
       }
-      const subLines = block.split('\n');
-      let subBuf = [];
-      let subWords = 0;
-      for (const line of subLines) {
-        const lw = countWords(line);
-        if (subBuf.length && subWords + lw > targetWords) {
-          chunks.push(subBuf.join('\n'));
-          subBuf = [line];
-          subWords = lw;
-        } else {
-          subBuf.push(line);
-          subWords += lw;
-        }
-      }
-      if (subBuf.length) chunks.push(subBuf.join('\n'));
+      pushLargeBlock(block, block.includes('\n') ? '\n' : ' ');
       continue;
     }
 
@@ -1903,31 +1921,104 @@ function buildChannelInstruction(channel) {
   return `Channel is: ${chName}. Do NOT include the DETECTED line.`;
 }
 
-async function streamGroqCompletion(userMessage, signal, onToken, maxTokens = 4096) {
-  const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-    method: 'POST',
-    signal,
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + apiKey
-    },
-    body: JSON.stringify({
-      model: selectedModel,
-      max_tokens: maxTokens,
-      stream: true,
-      messages: [
-        { role: 'system', content: SYSTEM_PROMPT },
-        { role: 'user', content: userMessage }
-      ]
-    })
-  });
+function parseRetryDelayMs(response, errMessage) {
+  const retryHeader = response && response.headers ? response.headers.get('retry-after') : null;
+  if (retryHeader) {
+    const secs = parseFloat(retryHeader);
+    if (!Number.isNaN(secs) && secs > 0) {
+      return Math.min(75000, Math.max(2000, Math.ceil(secs * 1000) + 1200));
+    }
+  }
+  const msg = String(errMessage || '');
+  const minSec = msg.match(/try again in\s+(\d+)m(\d+(?:\.\d+)?)s/i);
+  if (minSec) {
+    const ms = (parseInt(minSec[1], 10) * 60 + parseFloat(minSec[2])) * 1000;
+    return Math.min(75000, Math.max(2000, Math.ceil(ms) + 1200));
+  }
+  const secOnly = msg.match(/try again in\s+(\d+(?:\.\d+)?)s/i);
+  if (secOnly) {
+    const ms = parseFloat(secOnly[1]) * 1000;
+    return Math.min(75000, Math.max(2000, Math.ceil(ms) + 1200));
+  }
+  const msOnly = msg.match(/try again in\s+(\d+(?:\.\d+)?)ms/i);
+  if (msOnly) {
+    return Math.min(75000, Math.max(2000, Math.ceil(parseFloat(msOnly[1])) + 1200));
+  }
+  return 6000;
+}
 
-  if (!response.ok) {
+function sleepWithCountdown(totalMs, signal, onTick) {
+  return new Promise((resolve, reject) => {
+    if (signal && signal.aborted) {
+      reject(new DOMException('Aborted', 'AbortError'));
+      return;
+    }
+    const endAt = Date.now() + totalMs;
+    const tick = () => {
+      const remMs = endAt - Date.now();
+      if (remMs <= 0) {
+        cleanup();
+        resolve();
+        return;
+      }
+      if (onTick) onTick(Math.ceil(remMs / 1000));
+    };
+    const onAbort = () => {
+      cleanup();
+      reject(new DOMException('Aborted', 'AbortError'));
+    };
+    const cleanup = () => {
+      clearInterval(timer);
+      if (signal) signal.removeEventListener('abort', onAbort);
+    };
+    if (signal) signal.addEventListener('abort', onAbort, { once: true });
+    tick();
+    const timer = setInterval(tick, 250);
+  });
+}
+
+async function streamGroqCompletion(userMessage, signal, onToken, opts = {}) {
+  const maxTokens = opts.maxTokens || 2048;
+  const systemPrompt = opts.systemPrompt || SYSTEM_PROMPT;
+  const onRateLimitTick = opts.onRateLimitTick || null;
+  const maxRetries = 5;
+
+  let response = null;
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      signal,
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + apiKey
+      },
+      body: JSON.stringify({
+        model: selectedModel,
+        max_tokens: maxTokens,
+        stream: true,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userMessage }
+        ]
+      })
+    });
+
+    if (response.ok) break;
+
     let msg = 'Groq API error ' + response.status;
     try {
       const errData = await response.json();
       if (errData.error?.message) msg = errData.error.message;
     } catch {}
+
+    if ((response.status === 429 || response.status === 503) && attempt < maxRetries) {
+      const waitMs = parseRetryDelayMs(response, msg);
+      await sleepWithCountdown(waitMs, signal, secs => {
+        if (onRateLimitTick) onRateLimitTick(secs, attempt + 1);
+      });
+      continue;
+    }
+
     throw new Error(msg);
   }
 
@@ -2023,26 +2114,38 @@ async function runHumanizer(opts = {}) {
 
   let fullText = '';
   let aborted = false;
+  const completedSections = [];
 
   try {
     if (useChunkedLongForm) {
       const chunks = splitIntoChunks(input, CHUNK_WORD_TARGET);
-      const completedSections = [];
-      const baseInstruction = buildChannelInstruction(currentChannel);
+      const isProof = currentChannel === 'proof';
+      const compactPrompt = isProof ? LONGFORM_PROOFREAD_PROMPT : LONGFORM_DEAI_PROMPT;
 
       for (let i = 0; i < chunks.length; i++) {
-        setProgress(true, `De-AI processing section ${i + 1} of ${chunks.length}...`, (i / chunks.length) * 100);
-        const sectionMsg = `${baseInstruction}\nThis is section ${i + 1} of ${chunks.length} of a longer document. Output ONLY the cleaned text for this section — no intro, no section headers added, no QA block.\nNO_QA:YES\n\n${chunks[i]}`;
+        const pct = (i / chunks.length) * 100;
+        const sectionLabel = `${isProof ? 'Proofreading' : 'De-AI processing'} section ${i + 1} of ${chunks.length}...`;
+        setProgress(true, sectionLabel, pct);
+
+        const chunkWords = countWords(chunks[i]);
+        const chunkMaxTokens = Math.min(1800, Math.max(400, Math.ceil(chunkWords * 1.75)));
 
         const rawSection = await streamGroqCompletion(
-          sectionMsg,
+          chunks[i],
           currentAbortController.signal,
           livePart => {
+            setProgress(true, sectionLabel, pct);
             const cleanedLive = parseStructuredOutput(livePart, false).mainText;
             const previewCombined = [...completedSections, cleanedLive].filter(Boolean).join('\n\n');
             renderOutput(previewCombined, false);
           },
-          3200
+          {
+            systemPrompt: compactPrompt,
+            maxTokens: chunkMaxTokens,
+            onRateLimitTick: secs => {
+              setProgress(true, `Groq rate limit pause — resuming section ${i + 1} of ${chunks.length} in ${secs}s...`, pct);
+            }
+          }
         );
 
         const cleanedSection = parseStructuredOutput(rawSection, true).mainText;
@@ -2054,7 +2157,7 @@ async function runHumanizer(opts = {}) {
 
       const combinedText = completedSections.join('\n\n').trim();
       const totalWords = countWords(combinedText);
-      const modeName = currentChannel === 'proof' ? 'Formal Proofread' : 'Long-Form De-AI';
+      const modeName = isProof ? 'Formal Proofread' : 'Long-Form De-AI';
       fullText = `${combinedText}\n\nQA_START\nWord Count: ${totalWords.toLocaleString()}\nSections Processed: ${chunks.length}\nAI Risk: Low (Full Document De-AI)\nTone: Natural, human, structure preserved\nStructure: ${modeName} across ${chunks.length} sections\nQA_END`;
     } else {
       setProgress(false);
@@ -2062,17 +2165,30 @@ async function runHumanizer(opts = {}) {
       const chInstruction = buildChannelInstruction(currentChannel);
       const refineLine = opts.refinementDirective ? `\nAdditional adjustment: ${opts.refinementDirective}` : '';
       const userMessage = chInstruction + refineLine + '\n\n' + input + (kv ? '\n\nKEEP_VOICE:YES' : '');
+      const singleMaxTokens = Math.min(2800, Math.max(700, Math.ceil(words * (kv ? 3.2 : 1.9)) + 220));
 
       fullText = await streamGroqCompletion(
         userMessage,
         currentAbortController.signal,
-        liveText => renderOutput(liveText, false),
-        4096
+        liveText => {
+          setProgress(false);
+          renderOutput(liveText, false);
+        },
+        {
+          systemPrompt: SYSTEM_PROMPT,
+          maxTokens: singleMaxTokens,
+          onRateLimitTick: secs => {
+            setProgress(true, `Groq rate limit pause — retrying automatically in ${secs}s...`, 50);
+          }
+        }
       );
     }
   } catch (err) {
     if (err.name === 'AbortError') {
       aborted = true;
+      if (completedSections.length) {
+        fullText = completedSections.join('\n\n').trim();
+      }
     } else {
       showError('Error: ' + err.message);
       fullText = '';
